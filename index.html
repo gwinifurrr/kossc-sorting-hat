@@ -3,128 +3,122 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KOS Sports Carnival Sorting Hat 🪄</title>
+  <title>KOS Sorting Hat 🪄</title>
   <style>
-    :root {
-      --bg: #ac9785
-      --card: #e7c9a9;
-      --muted: #9aa4b2;
-      --text: #e6edf3;
-      --accent: #6ea8fe; /* default */
-      --success: #22c55e;
-      --danger: #ef4444;
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
+    /* --- Daily Prophet Inspired Theme --- */
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji';
-      background: radial-gradient(1200px 800px at 20% 0%, #111827, #0b0e14 60%);
-      color: var(--text);
+      font-family: 'Times New Roman', Georgia, serif;
+      background: #f5f0e6; /* beige paper background */
+      color: #2b2b2b;
       display: grid;
       place-items: center;
       padding: 24px;
+      background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
     }
 
     .container {
       width: 100%;
       max-width: 720px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      background: #fdfaf3;
+      border: 2px solid #2b2b2b;
+      border-radius: 0;
       padding: 24px;
-      backdrop-filter: blur(6px);
+      box-shadow: 4px 4px 0 #2b2b2b;
     }
 
-    .heading {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 8px;
+    h1 {
+      font-size: 32px;
+      margin: 0;
+      text-align: center;
+      font-family: 'Cinzel', 'Times New Roman', serif;
+      border-bottom: 3px double #2b2b2b;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
     }
-    .heading .emoji { font-size: 28px; }
-    h1 { font-size: 22px; margin: 0; letter-spacing: 0.3px; }
-    p.sub { margin: 0 0 20px 0; color: var(--muted); }
+
+    p.sub {
+      margin: 0 0 20px 0;
+      text-align: center;
+      font-style: italic;
+      color: #444;
+    }
 
     .card {
-      background: var(--card);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
+      border: 2px solid #2b2b2b;
       padding: 16px;
+      margin-top: 16px;
+      background: #fffdf6;
     }
 
-    .q { font-weight: 600; margin-bottom: 12px; }
+    .q {
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
     .row { display: flex; gap: 10px; flex-wrap: wrap; }
 
     button, .btn {
-      appearance: none; border: 0; cursor: pointer;
-      padding: 10px 14px; border-radius: 12px; font-weight: 600;
-      background: #1f2937; color: #e5e7eb; transition: transform 0.06s ease, background 0.2s;
+      appearance: none; border: 2px solid #2b2b2b; cursor: pointer;
+      padding: 10px 16px; font-weight: 700;
+      background: #f5f0e6; color: #2b2b2b;
+      text-transform: uppercase;
+      font-family: 'Cinzel', serif;
+      transition: background 0.2s, transform 0.05s;
     }
-    button:hover { background: #263041; }
+    button:hover { background: #e9dfd0; }
     button:active { transform: translateY(1px); }
-
-    .btn-accent { background: var(--accent); color: #0b0e14; }
-    .btn-accent:hover { filter: brightness(1.05); }
-    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.18); }
 
     input[type="text"]{
       flex: 1; min-width: 220px;
-      background: #0f1420; color: var(--text);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px; padding: 12px 14px;
-      outline: none;
+      background: #fffdf6; color: #2b2b2b;
+      border: 2px solid #2b2b2b;
+      padding: 12px 14px;
+      font-family: 'Times New Roman', serif;
     }
-    input::placeholder { color: #7b8794; }
 
     .hidden { display: none !important; }
 
     .result {
-      margin-top: 16px; padding: 16px; border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      margin-top: 16px; padding: 16px; border: 2px solid #2b2b2b;
+      background: #fffbe9;
       display: flex; align-items: center; gap: 14px;
+      font-family: 'Cinzel', serif;
     }
+
     .badge { font-size: 28px; }
     .house { font-size: 20px; font-weight: 800; letter-spacing: 0.6px; }
-    .note { color: var(--muted); margin-top: 6px; }
+    .note { color: #444; margin-top: 6px; }
 
-    /* House theme accents */
-    .gryffindor { --accent: #d3a625; }
-    .slytherin  { --accent: #2a623d; }
-    .ravenclaw  { --accent: #0e1a40; }
-    .hufflepuff { --accent: #ecb939; color: #0b0e14; }
-    .phoenix    { --accent: #fb923c; }
-    .deatheater { --accent: #6b7280; }
+    .footer { margin-top: 18px; color: #555; font-size: 14px; font-style: italic; text-align: center; border-top: 2px dashed #2b2b2b; padding-top: 8px; }
 
-    .footer { margin-top: 18px; color: var(--muted); font-size: 13px; }
     .samples { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; }
+    .chip { font-family: monospace; font-size: 12px; padding: 6px 10px; border: 1px solid #2b2b2b; background: #f5f0e6; color: #2b2b2b; }
   </style>
+  <!-- Google Fonts for Magical Look -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="container" id="app">
-    <div class="heading">
-      <div class="emoji">🪄</div>
-      <h1>KOS Sorting Hat</h1>
-    </div>
-    <p class="sub">Answer one question, enter your ID, and get sorted. (Beginner-friendly single file)</p>
+    <h1>KOS Sorting Hat 🪄</h1>
+    <p class="sub">Straight from the Daily Prophet — find your Hogwarts House!</p>
 
     <div class="card" id="step1">
       <div class="q">Are you a Kulliyyah of Science student?</div>
       <div class="row">
-        <button id="btn-yes" class="btn-accent">Yes</button>
-        <button id="btn-no" class="btn-outline">No</button>
+        <button id="btn-yes">Yes</button>
+        <button id="btn-no">No</button>
       </div>
     </div>
 
     <div class="card hidden" id="step2">
       <div class="q">Enter your Matric/Staff Number</div>
       <div class="row">
-        <input id="id-input" type="text" placeholder="e.g. 2512345, 2412345, 2312345, 2212345, ST9987" />
-        <button id="btn-sort" class="btn-accent">Sort Me!</button>
-        <button id="btn-reset" class="btn-outline">Reset</button>
+        <input id="id-input" type="text" placeholder="e.g. 2512345, 2412345, ST9987" />
+        <button id="btn-sort">Sort Me!</button>
+        <button id="btn-reset">Reset</button>
       </div>
       <div class="samples">
         <span class="chip">2512345 → Gryffindor</span>
@@ -138,7 +132,7 @@
 
     <div id="non-kos-result" class="result hidden"></div>
 
-    <div class="footer">Rules: 25 → Year 1 (Gryffindor), 24 → Year 2 (Slytherin), 23 → Year 3 (Ravenclaw), 22 → Year 4 (Hufflepuff), other → Phoenix. If not KOS → Death Eater.</div>
+    <div class="footer">Daily Prophet Edition ✦ Rules: 25 → Gryffindor, 24 → Slytherin, 23 → Ravenclaw, 22 → Hufflepuff, other → Phoenix. If not KOS → Death Eater.</div>
   </div>
 
   <script>
@@ -155,25 +149,18 @@
     let isKOS = null;
 
     const HOUSES = {
-      gryffindor: { name: 'Gryffindor', emoji: '🦁', class: 'gryffindor', note: 'Year 1' },
-      slytherin:  { name: 'Slytherin',  emoji: '🐍', class: 'slytherin',  note: 'Year 2' },
-      ravenclaw:  { name: 'Ravenclaw',  emoji: '🦅', class: 'ravenclaw',  note: 'Year 3' },
-      hufflepuff: { name: 'Hufflepuff', emoji: '🦡', class: 'hufflepuff', note: 'Year 4' },
-      phoenix:    { name: 'Phoenix',    emoji: '🔥', class: 'phoenix',    note: 'Staff/Postgrad' },
-      deatheater: { name: 'Death Eater',emoji: '💀', class: 'deatheater', note: 'Non-KOS' },
+      gryffindor: { name: 'Gryffindor', emoji: '🦁', note: 'Year 1' },
+      slytherin:  { name: 'Slytherin',  emoji: '🐍', note: 'Year 2' },
+      ravenclaw:  { name: 'Ravenclaw',  emoji: '🦅', note: 'Year 3' },
+      hufflepuff: { name: 'Hufflepuff', emoji: '🦡', note: 'Year 4' },
+      phoenix:    { name: 'Phoenix',    emoji: '🔥', note: 'Staff/Postgrad' },
+      deatheater: { name: 'Death Eater',emoji: '💀', note: 'Non-KOS' },
     };
 
     function show(el) { el.classList.remove('hidden'); }
     function hide(el) { el.classList.add('hidden'); }
 
-    function setTheme(houseKey) {
-      const classes = ['gryffindor','slytherin','ravenclaw','hufflepuff','phoenix','deatheater'];
-      document.body.classList.remove(...classes);
-      if (classes.includes(houseKey)) { document.body.classList.add(houseKey); }
-    }
-
     function renderResult(targetEl, house) {
-      setTheme(house.class);
       targetEl.innerHTML = `
         <div class="badge">${house.emoji}</div>
         <div>
@@ -186,18 +173,18 @@
 
     function computeHouse(idRaw) {
       const id = (idRaw || '').trim().toUpperCase();
-      if (id.length < 2) return null; // need at least 2 characters
+      if (id.length < 2) return null;
       const firstTwo = id.slice(0, 2);
       if (firstTwo === '25') return HOUSES.gryffindor;
       if (firstTwo === '24') return HOUSES.slytherin;
       if (firstTwo === '23') return HOUSES.ravenclaw;
       if (firstTwo === '22') return HOUSES.hufflepuff;
-      return HOUSES.phoenix; // everything else treated as staff/postgrad
+      return HOUSES.phoenix;
     }
 
     btnYes.addEventListener('click', () => {
       isKOS = true; hide(step1); show(step2); input.focus();
-      hide(nonKosBox); hide(resultBox); setTheme(null);
+      hide(nonKosBox); hide(resultBox);
     });
 
     btnNo.addEventListener('click', () => {
@@ -206,10 +193,10 @@
     });
 
     btnSort.addEventListener('click', () => {
-      if (!isKOS) return; // safety
+      if (!isKOS) return;
       const house = computeHouse(input.value);
       if (!house) {
-        resultBox.innerHTML = '<div>Enter at least <strong>2 characters</strong> (e.g. <span class="chip">2512345</span> or <span class="chip">ST9987</span>).</div>';
+        resultBox.innerHTML = '<div>Please enter at least 2 characters.</div>';
         show(resultBox);
         return;
       }
@@ -217,16 +204,14 @@
     });
 
     btnReset.addEventListener('click', () => {
-      isKOS = null; input.value = ''; setTheme(null);
+      isKOS = null; input.value = '';
       hide(step2); hide(resultBox); hide(nonKosBox); show(step1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Submit on Enter key
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') btnSort.click();
     });
   </script>
 </body>
 </html>
-
